@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedules | Habitat</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js?v=20261223" defer></script>
+</head>
+<body data-page="schedules">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar">
+      <a class="brand" href="dashboard.html"><img class="brand-mark" src="assets/LOGO_ICON.png" alt="" aria-hidden="true"> Habitat</a><p class="nav-caption">Workspace</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" data-nav="dashboard" href="dashboard.html"><span class="nav-icon">⌂</span> Overview</a><a class="nav-link" data-nav="pairing" href="device-pairing.html"><span class="nav-icon">⌁</span> Devices</a><a class="nav-link" data-nav="analytics" href="analytics.html"><span class="nav-icon">⌁</span> Analytics</a><a class="nav-link" data-nav="schedules" href="schedules.html"><span class="nav-icon">◷</span> Schedules</a>        <a class="nav-link" data-nav="suggestions" href="suggestions.html"><span class="nav-icon">✳</span> Suggestions</a>
+        <a class="nav-link" data-nav="wellness" href="wellness.html"><span class="nav-icon">♡</span> Wellness</a>
+      </nav><div class="sidebar-bottom"><a class="nav-link" data-nav="settings" href="settings.html"><span class="nav-icon">⚙</span> Settings</a><div class="profile-chip"><span class="avatar">H</span><span class="profile-details"><strong>Homeowner</strong><small>Home account</small></span><div class="profile-actions"><button class="profile-more" type="button" data-profile-menu-toggle aria-expanded="false" aria-label="Profile options">···</button><div class="profile-menu" data-profile-menu hidden><button type="button" data-profile-edit>Edit profile</button><button type="button" data-logout>Log out</button></div></div></div></div>
+    </aside><div class="sidebar-backdrop" data-sidebar-close></div>
+    <main class="main-content"><header class="topbar"><button class="icon-button mobile-menu" type="button" aria-label="Open navigation" data-sidebar-toggle>☰</button><div class="breadcrumb">Home <span>/</span> Schedules</div><div class="topbar-actions"><span class="live-indicator"><i></i> Live readings</span><button class="icon-button notification-button" type="button" aria-label="Notifications">♧<b></b></button></div></header>
+      <div class="page-wrap"><div class="page-heading"><div><p class="eyebrow">Thoughtful routines</p><h1>Smart schedules</h1><p class="muted">Set gentle automations that help keep your home comfortable.</p></div><button class="button button-primary" type="button" data-schedule-create>＋ Create schedule</button></div>
+        <section class="schedule-summary"><div class="summary-icon violet-bg">◷</div><div><strong>Your home, on a healthy rhythm</strong><p data-schedule-live-summary>Connecting to live sensor data…</p></div><a class="text-link" href="suggestions.html">Explore ideas <span>→</span></a></section>
+        <div class="section-title"><div><h2>Active routines</h2><p class="muted"><span data-active-count>3</span> routines are ready to run</p></div><div class="filter-pills"><button class="filter-pill selected" type="button" data-filter="all">All</button><button class="filter-pill" type="button" data-filter="active">Active</button><button class="filter-pill" type="button" data-filter="paused">Paused</button></div></div>
+        <section class="schedule-grid">
+          <article class="panel schedule-card" data-schedule-card data-schedule-id="fresh-air-reset" data-state="active"><div class="schedule-card-top"><span class="schedule-icon green">⌁</span><label class="switch"><input type="checkbox" checked aria-label="Enable CO2 purge routine" data-schedule-toggle><span></span></label></div><p class="eyebrow">Air quality</p><h3>Fresh air reset</h3><p class="muted">Run ventilation when CO₂ rises above 1,000 ppm.</p><div class="schedule-meta"><span>◷ Every day</span><span>6:30 PM</span></div><div class="schedule-footer"><span class="status-pill good">Active</span><button class="button button-quiet button-small" type="button" data-schedule-edit>Edit routine</button></div></article>
+          <article class="panel schedule-card" data-schedule-card data-schedule-id="sleep-comfort" data-state="active"><div class="schedule-card-top"><span class="schedule-icon blue">☾</span><label class="switch"><input type="checkbox" checked aria-label="Enable sleep comfort routine" data-schedule-toggle><span></span></label></div><p class="eyebrow">Comfort</p><h3>Sleep comfort</h3><p class="muted">Keep your bedroom cool and comfortable overnight.</p><div class="schedule-meta"><span>◷ Weekdays</span><span>10:00 PM</span></div><div class="schedule-footer"><span class="status-pill good">Active</span><button class="button button-quiet button-small" type="button" data-schedule-edit>Edit routine</button></div></article>
+          <article class="panel schedule-card" data-schedule-card data-schedule-id="daylight-balance" data-state="active"><div class="schedule-card-top"><span class="schedule-icon amber">☼</span><label class="switch"><input type="checkbox" checked aria-label="Enable daylight balance routine" data-schedule-toggle><span></span></label></div><p class="eyebrow">Light &amp; wellbeing</p><h3>Daylight balance</h3><p class="muted">Get a reminder to open the blinds in the morning.</p><div class="schedule-meta"><span>◷ Weekends</span><span>8:00 AM</span></div><div class="schedule-footer"><span class="status-pill good">Active</span><button class="button button-quiet button-small" type="button" data-schedule-edit>Edit routine</button></div></article>
+        </section>
+        <footer class="page-footer">Habitat · Home environment monitor <span>Schedules sync live with Habitat and Supabase</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="modal" id="schedule-modal">
+    <form class="modal-card" data-schedule-form>
+      <button class="modal-close icon-button" type="button" data-schedule-close aria-label="Close dialog">×</button>
+      <p class="eyebrow">Thoughtful routines</p>
+      <h2 data-schedule-dialog-title>Create schedule</h2>
+      <label for="schedule-name">Routine name</label>
+      <input id="schedule-name" name="name" type="text" maxlength="60" required>
+      <label for="schedule-category">Routine category</label>
+      <select id="schedule-category" name="category" required>
+        <option>Air quality</option>
+        <option>Comfort</option>
+        <option>Light &amp; wellbeing</option>
+        <option>Custom routine</option>
+      </select>
+      <label for="schedule-description">What should it do?</label>
+      <input id="schedule-description" name="description" type="text" maxlength="140" placeholder="Custom home reminder">
+      <label for="schedule-recurrence">When should it run?</label>
+      <input id="schedule-recurrence" name="recurrence" type="text" maxlength="40" placeholder="Every day, weekdays, or weekends" required>
+      <label for="schedule-time">What time?</label>
+      <input id="schedule-time" name="time" type="time" required>
+      <p class="form-message" data-schedule-message role="status" aria-live="polite"></p>
+      <div class="profile-form-actions">
+        <button class="button button-outline" type="button" data-schedule-close>Cancel</button>
+        <button class="button button-primary" type="submit" data-schedule-submit>Create schedule</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

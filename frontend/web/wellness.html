@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wellness | Habitat</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="wellness">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar">
+      <a class="brand" href="dashboard.html"><img class="brand-mark" src="assets/LOGO_ICON.png" alt="" aria-hidden="true"> Habitat</a>
+      <p class="nav-caption">Workspace</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" data-nav="dashboard" href="dashboard.html"><span class="nav-icon">⌂</span> Overview</a>
+        <a class="nav-link" data-nav="pairing" href="device-pairing.html"><span class="nav-icon">⌁</span> Devices</a>
+        <a class="nav-link" data-nav="analytics" href="analytics.html"><span class="nav-icon">⌁</span> Analytics</a>
+        <a class="nav-link" data-nav="schedules" href="schedules.html"><span class="nav-icon">◷</span> Schedules</a>
+        <a class="nav-link" data-nav="suggestions" href="suggestions.html"><span class="nav-icon">✳</span> Suggestions</a>
+        <a class="nav-link" data-nav="wellness" href="wellness.html"><span class="nav-icon">♡</span> Wellness</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link" data-nav="settings" href="settings.html"><span class="nav-icon">⚙</span> Settings</a>
+        <div class="profile-chip">
+          <span class="avatar">H</span><span class="profile-details"><strong>Homeowner</strong><small>Home account</small></span>
+          <div class="profile-actions">
+            <button class="profile-more" type="button" data-profile-menu-toggle aria-expanded="false" aria-label="Profile options">···</button>
+            <div class="profile-menu" data-profile-menu hidden><button type="button" data-profile-edit>Edit profile</button><button type="button" data-logout>Log out</button></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" type="button" aria-label="Open navigation" data-sidebar-toggle>☰</button>
+        <div class="breadcrumb">Home <span>/</span> Wellness</div>
+        <div class="topbar-actions"><span class="live-indicator"><i></i> Private space</span></div>
+      </header>
+      <div class="page-wrap">
+        <div class="page-heading">
+          <div><p class="eyebrow">Mental wellness</p><h1>Take a moment for yourself</h1><p class="muted">A calm space to check in, breathe, and find the next small step.</p></div>
+        </div>
+
+        <section class="mood-checkin panel" aria-labelledby="mood-title">
+          <div><p class="eyebrow">Daily check-in</p><h2 id="mood-title">How are you feeling right now?</h2><p class="muted" data-mood-response>No answer is wrong. Choose what feels closest.</p></div>
+          <div class="mood-options" role="group" aria-label="Choose your mood">
+            <button type="button" data-mood="Low" aria-pressed="false"><span>◡</span>Low</button>
+            <button type="button" data-mood="Tense" aria-pressed="false"><span>≈</span>Tense</button>
+            <button type="button" data-mood="Okay" aria-pressed="false"><span>—</span>Okay</button>
+            <button type="button" data-mood="Good" aria-pressed="false"><span>⌣</span>Good</button>
+            <button type="button" data-mood="Great" aria-pressed="false"><span>✦</span>Great</button>
+          </div>
+        </section>
+
+        <div class="wellness-grid">
+          <div class="wellness-side">
+            <section class="panel breathing-card">
+              <p class="eyebrow">One-minute reset</p><h2>Box breathing</h2>
+              <div class="breathing-orb" data-breathing-orb><span data-breathing-label>Ready</span></div>
+              <p class="muted" data-breathing-copy>Follow a gentle 4-second inhale and exhale rhythm.</p>
+              <button class="button button-primary button-wide" type="button" data-breathing-start>Start breathing</button>
+            </section>
+            <section class="panel support-card">
+              <p class="eyebrow">Need more support?</p><h2>You do not have to handle everything alone.</h2>
+              <p class="muted">Consider speaking with someone you trust or a qualified mental health professional.</p>
+              <button class="button button-outline button-wide" type="button" data-support-action>Support options</button>
+            </section>
+          </div>
+        </div>
+
+        <footer class="page-footer">Habitat · Wellness companion <span>If you are in immediate danger, contact local emergency services.</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

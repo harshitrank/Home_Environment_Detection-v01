@@ -1,0 +1,12 @@
+table_name,column_name,data_type,required,key,description
+sensor_readings,device_serial_number,TEXT,yes,"PK, FK",References devices.serial_number
+sensor_readings,recorded_at,DATETIME,yes,PK,Time the reading was measured
+sensor_readings,air_quality_aqi,DECIMAL,no,,Displayed air quality index value
+sensor_readings,temperature_c,DECIMAL,no,,Temperature in Celsius
+sensor_readings,humidity_percent,DECIMAL,no,,Relative humidity percentage
+sensor_readings,co2_ppm,INTEGER,no,,Carbon dioxide concentration in ppm
+sensor_readings,air_adc,INTEGER,no,,MQ-135 raw ADC reading; not AQI
+sensor_readings,gas_adc,INTEGER,no,,MQ-6 raw ADC reading; not ppm
+sensor_readings,noise_adc,INTEGER,no,,MAX4466 peak-to-peak raw ADC reading
+sensor_readings,flame_detected,BOOLEAN,no,,Prototype flame-module digital reading
+sensor_readings,dht_error,BOOLEAN,no,,Whether the DHT11 reading was unavailable

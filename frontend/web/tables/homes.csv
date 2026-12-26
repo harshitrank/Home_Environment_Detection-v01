@@ -1,0 +1,4 @@
+table_name,column_name,data_type,required,key,description
+homes,home_id,TEXT,yes,PK,Unique home identifier
+homes,owner_user_id,TEXT,yes,FK,References users.user_id
+homes,location_label,TEXT,no,,Home location set from Settings

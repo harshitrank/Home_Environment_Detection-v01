@@ -1,0 +1,9 @@
+table_name,column_name,data_type,required,key,description
+schedules,schedule_id,TEXT,yes,PK,Unique routine identifier
+schedules,home_id,TEXT,yes,FK,References homes.home_id
+schedules,name,TEXT,yes,,Routine name shown in the schedules page
+schedules,category,TEXT,yes,,Routine category such as air quality or comfort
+schedules,description,TEXT,no,,Short explanation of the routine
+schedules,recurrence,TEXT,yes,,Schedule days or recurrence pattern
+schedules,scheduled_time,TIME,no,,Time the routine is scheduled to run
+schedules,enabled,BOOLEAN,yes,,Whether the routine is active

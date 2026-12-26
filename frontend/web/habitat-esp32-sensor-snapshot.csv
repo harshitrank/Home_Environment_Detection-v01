@@ -1,0 +1,10 @@
+"Habitat ESP32 sensor snapshot"
+"Captured","12/15/2026, 11:03:38 PM"
+
+"Sensor","Reading","Units","Status"
+"MQ-135 air sensor","2774","raw ADC (not AQI)","Alert"
+"DHT11 temperature","Sensor error","°C","Normal"
+"DHT11 humidity","Sensor error","% RH","Normal"
+"MQ-6 gas sensor","3462","raw ADC (not ppm)","Alert"
+"MAX4466 noise","1098","peak-to-peak ADC","Alert"
+"Flame sensor","Not detected","digital","Normal"

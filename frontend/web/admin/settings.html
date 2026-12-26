@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Settings | Habitat</title><link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script></head>
+<body data-page="settings">
+<div class="admin-shell">
+  <aside class="admin-sidebar"><a class="admin-brand" href="index.html"><img src="../assets/LOGO_ICON.png" alt="">Habitat <small>Admin</small></a><p class="admin-caption">Management</p><nav class="admin-nav"><a class="admin-link" data-page="overview" href="index.html"><span>⌂</span>Overview</a><a class="admin-link" data-page="users" href="users.html"><span>◉</span>Users</a><a class="admin-link" data-page="devices" href="devices.html"><span>⌁</span>Devices</a><a class="admin-link" data-page="reports" href="reports.html"><span>▤</span>Reports</a><a class="admin-link" data-page="settings" href="settings.html"><span>⚙</span>Settings</a></nav><div class="admin-sidebar-bottom"><a class="admin-link" href="../dashboard.html"><span>↩</span>User dashboard</a><button class="admin-profile" type="button" data-admin-logout><span class="admin-avatar">A</span><span><strong>Administrator</strong><small>Log out</small></span></button></div></aside>
+  <main class="admin-main"><header class="admin-topbar"><button class="icon-button mobile-menu" type="button" data-admin-menu aria-label="Open admin navigation">☰</button><div class="breadcrumb">Admin <span>/</span> Settings</div></header>
+    <div class="admin-wrap"><div class="page-heading"><div><p class="eyebrow">Platform configuration</p><h1>Admin settings</h1><p class="muted">Configure platform defaults and alert policies.</p></div></div>
+      <section class="panel"><div class="panel-heading"><div><h2>General</h2><p class="muted">Organization-wide options</p></div></div><div class="settings-list">
+        <div class="settings-row"><div><strong>Organization name</strong><p>The name shown in account communications.</p></div><input type="text" value="Habitat Home" aria-label="Organization name"></div>
+        <div class="settings-row"><div><strong>Support email</strong><p>Primary contact for account assistance.</p></div><input type="email" value="support@habitat.example" aria-label="Support email"></div>
+        <div class="settings-row"><div><strong>Device alert threshold</strong><p>Notify admins when fleet health drops below this level.</p></div><select aria-label="Device alert threshold"><option>95%</option><option>90%</option><option>85%</option></select></div>
+      </div></section>
+      <div style="display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:14px"><p class="muted" role="status" data-admin-settings-status></p><button class="button button-primary" type="button" data-admin-save-settings>Save settings</button></div>
+      <footer class="admin-footer"><span>Habitat Admin</span><span>Static administrator preview</span></footer>
+    </div>
+  </main>
+</div>
+</body></html>

@@ -1,0 +1,8 @@
+table_name,column_name,data_type,required,key,description
+activity_events,event_id,TEXT,yes,PK,Unique activity or alert identifier
+activity_events,room_id,TEXT,no,FK,References rooms.room_id when related to a room
+activity_events,device_serial_number,TEXT,no,FK,References devices.serial_number when related to a device
+activity_events,title,TEXT,yes,,Short activity title shown in the UI
+activity_events,description,TEXT,no,,Context such as a room or reading change
+activity_events,status,TEXT,yes,,Event state such as open or resolved
+activity_events,occurred_at,DATETIME,yes,,Time the event occurred

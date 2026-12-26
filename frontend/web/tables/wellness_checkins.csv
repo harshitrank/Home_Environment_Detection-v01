@@ -1,0 +1,3 @@
+table_name,column_name,data_type,required,key,description
+wellness_checkins,user_id,TEXT,yes,"PK, FK",One current check-in per user; references users.user_id
+wellness_checkins,mood,TEXT,yes,,User-selected mood label

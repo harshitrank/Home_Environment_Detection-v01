@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Overview | Habitat</title><link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script>
+</head>
+<body data-page="overview">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="index.html"><img src="../assets/LOGO_ICON.png" alt=""> Habitat <small>Admin</small></a>
+      <p class="admin-caption">Management</p>
+      <nav class="admin-nav" aria-label="Admin navigation">
+        <a class="admin-link" data-page="overview" href="index.html"><span>⌂</span>Overview</a>
+        <a class="admin-link" data-page="users" href="users.html"><span>◉</span>Users</a>
+        <a class="admin-link" data-page="devices" href="devices.html"><span>⌁</span>Devices</a>
+        <a class="admin-link" data-page="reports" href="reports.html"><span>▤</span>Reports</a>
+        <a class="admin-link" data-page="settings" href="settings.html"><span>⚙</span>Settings</a>
+      </nav>
+      <div class="admin-sidebar-bottom">
+        <a class="admin-link" href="../dashboard.html"><span>↩</span>User dashboard</a>
+        <button class="admin-profile" type="button" data-admin-logout><span class="admin-avatar">A</span><span><strong>Administrator</strong><small>Log out</small></span></button>
+      </div>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-topbar"><button class="icon-button mobile-menu" type="button" data-admin-menu aria-label="Open admin navigation">☰</button><div class="breadcrumb">Admin <span>/</span> Overview</div><div class="top-actions"><button class="icon-button" type="button" aria-label="Notifications" data-admin-notifications>♧</button></div></header>
+      <div class="admin-wrap">
+        <div class="page-heading"><div><p class="eyebrow">Monday, December 8</p><h1>System overview</h1><p class="muted">Monitor homes, users, devices, and platform activity.</p></div><button class="button button-outline" type="button" data-admin-report="Daily Overview">↓ Generate report</button></div>
+        <section class="admin-grid">
+          <article class="stat-card" data-live-stat="users"><div class="stat-top"><span class="stat-icon">◉</span><span class="status-pill">Live</span></div><strong>—</strong><p>Registered users</p></article>
+          <article class="stat-card" data-live-stat="devices"><div class="stat-top"><span class="stat-icon">⌁</span><span class="status-pill">Live</span></div><strong>—</strong><p>Connected devices</p></article>
+          <article class="stat-card" data-live-stat="homes"><div class="stat-top"><span class="stat-icon">✓</span><span class="status-pill">Live</span></div><strong>—</strong><p>Registered homes</p></article>
+          <article class="stat-card" data-live-stat="readings"><div class="stat-top"><span class="stat-icon">!</span><span class="status-pill">Live</span></div><strong>—</strong><p>Stored readings</p></article>
+        </section>
+        <div class="content-grid">
+          <section class="panel"><div class="panel-heading"><div><h2>Recent users</h2><p class="muted">Latest account activity</p></div><a class="button button-outline" href="users.html">View users</a></div><div class="table-wrap"><table><thead><tr><th>User</th><th>Plan</th><th>Status</th><th>Joined</th></tr></thead><tbody data-live-users><tr data-search-row><td><span class="user-cell"><i class="mini-avatar">AS</i><span><strong>Aarav Sharma</strong><small>aarav@example.com</small></span></span></td><td>Family</td><td><span class="status-pill">Active</span></td><td>Today</td></tr><tr data-search-row><td><span class="user-cell"><i class="mini-avatar">MP</i><span><strong>Maya Patel</strong><small>maya@example.com</small></span></span></td><td>Home</td><td><span class="status-pill">Active</span></td><td>Yesterday</td></tr><tr data-search-row><td><span class="user-cell"><i class="mini-avatar">RK</i><span><strong>Rohan Kapoor</strong><small>rohan@example.com</small></span></span></td><td>Home</td><td><span class="status-pill pending">Pending</span></td><td>Dec 6</td></tr></tbody></table></div></section>
+          <section class="panel"><div class="panel-heading"><div><h2>Platform activity</h2><p class="muted">Recent system events</p></div></div><div class="activity-item"><span class="activity-dot">✓</span><div><strong>Device fleet synchronized</strong><p>612 sensors checked</p></div><time>8 min</time></div><div class="activity-item"><span class="activity-dot">!</span><div><strong>Sensor offline</strong><p>Kitchen sensor HBT-3912</p></div><time>24 min</time></div><div class="activity-item"><span class="activity-dot">+</span><div><strong>New account created</strong><p>Rohan Kapoor</p></div><time>1 hr</time></div></section>
+        </div>
+        <footer class="admin-footer"><span>Habitat Admin</span><span>Static administrator preview</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

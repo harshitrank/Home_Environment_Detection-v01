@@ -1,0 +1,4 @@
+table_name,column_name,data_type,required,key,description
+rooms,room_id,TEXT,yes,PK,Unique room identifier
+rooms,home_id,TEXT,yes,FK,References homes.home_id
+rooms,name,TEXT,yes,,Room name such as living room bedroom or kitchen

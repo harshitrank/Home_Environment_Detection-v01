@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devices | Habitat</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="pairing">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar">
+      <a class="brand" href="dashboard.html"><img class="brand-mark" src="assets/LOGO_ICON.png" alt="" aria-hidden="true"> Habitat</a><p class="nav-caption">Workspace</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" data-nav="dashboard" href="dashboard.html"><span class="nav-icon">⌂</span> Overview</a><a class="nav-link" data-nav="pairing" href="device-pairing.html"><span class="nav-icon">⌁</span> Devices</a><a class="nav-link" data-nav="analytics" href="analytics.html"><span class="nav-icon">⌁</span> Analytics</a><a class="nav-link" data-nav="schedules" href="schedules.html"><span class="nav-icon">◷</span> Schedules</a>        <a class="nav-link" data-nav="suggestions" href="suggestions.html"><span class="nav-icon">✳</span> Suggestions</a>
+        <a class="nav-link" data-nav="wellness" href="wellness.html"><span class="nav-icon">♡</span> Wellness</a>
+      </nav><div class="sidebar-bottom"><a class="nav-link" data-nav="settings" href="settings.html"><span class="nav-icon">⚙</span> Settings</a><div class="profile-chip"><span class="avatar">H</span><span class="profile-details"><strong>Homeowner</strong><small>Home account</small></span><div class="profile-actions"><button class="profile-more" type="button" data-profile-menu-toggle aria-expanded="false" aria-label="Profile options">···</button><div class="profile-menu" data-profile-menu hidden><button type="button" data-profile-edit>Edit profile</button><button type="button" data-logout>Log out</button></div></div></div></div>
+    </aside><div class="sidebar-backdrop" data-sidebar-close></div>
+    <main class="main-content"><header class="topbar"><button class="icon-button mobile-menu" type="button" aria-label="Open navigation" data-sidebar-toggle>☰</button><div class="breadcrumb">Home <span>/</span> Devices</div><div class="topbar-actions"><span class="live-indicator"><i></i> Live readings</span><button class="icon-button notification-button" type="button" aria-label="Notifications">♧<b></b></button></div></header>
+      <div class="page-wrap"><div class="page-heading"><div><p class="eyebrow">Connected home</p><h1>Your devices</h1><p class="muted">Manage sensors and keep your spaces connected.</p></div><button class="button button-primary" type="button" data-modal-open="device-modal"><span>＋</span> Add a device</button></div>
+        <section class="device-summary"><div><span class="device-summary-icon">⌁</span><div><strong>2 of 3 devices online</strong><p>Kitchen sensor is offline and needs attention.</p></div></div><span class="status-pill alert">1 offline</span></section>
+        <div class="section-title"><div><h2>Your sensors</h2><p class="muted">A sensor is assigned to each room you monitor.</p></div><button class="button button-outline" type="button" data-refresh>↻ Refresh status</button></div>
+        <section class="device-grid">
+          <article class="panel device-card" data-live-esp32="true"><div class="device-photo sensor-photo living-photo"><span class="device-health"><i></i> Connecting</span><span class="sensor-illustration" aria-hidden="true">◉</span></div><div class="device-card-body"><div class="device-card-title"><div><p class="eyebrow">Whole home</p><h3>ESP32 environment monitor</h3></div><button class="icon-button" type="button" aria-label="Device options" data-device-action="details">···</button></div><p class="device-serial">ESP32 sensor · Serial ESP32-local</p><div class="device-reading-row"><span>Live readings <strong>Connecting…</strong></span><span>Source <strong>Supabase + ESP32</strong></span></div><div class="device-card-actions"><button class="button button-outline button-small" type="button" data-device-action="details">Device details</button><button class="button button-quiet button-small" type="button" data-device-action="rename">Rename</button></div></div></article>
+          <button class="add-device-card" type="button" data-modal-open="device-modal"><span class="add-device-icon">＋</span><strong>Add another sensor</strong><span>Connect a device to monitor a new room.</span></button>
+        </section>
+        <footer class="page-footer">Habitat · Home environment monitor <span>Live ESP32 readings · updates every 10 seconds</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog class="modal" id="device-modal">
+    <form class="modal-card" data-esp32-device-form>
+      <button class="modal-close icon-button" type="button" data-device-modal-close aria-label="Close dialog">×</button>
+      <span class="modal-icon">⌁</span>
+      <p class="eyebrow">New connection</p>
+      <h2>Add a device</h2>
+      <p class="muted">Connect your ESP32 sensor to Habitat.</p>
+      <label for="device-name">Device name</label>
+      <input id="device-name" name="device_name" placeholder="e.g. Living room sensor" required>
+      <label for="device-room">Room</label>
+      <select id="device-room" name="room"><option>Living room</option><option>Bedroom</option><option>Kitchen</option><option>Nursery</option><option>Other</option></select>
+      <label for="device-room-custom" data-custom-room-label hidden>Custom room name</label>
+      <input id="device-room-custom" name="custom_room" maxlength="40" placeholder="e.g. Home office" hidden>
+      <label for="device-model">Sensor model (optional)</label>
+      <input id="device-model" name="model" maxlength="80" placeholder="e.g. ESP32 environment monitor">
+      <label for="device-esp32-address">ESP32 IP address</label>
+      <input id="device-esp32-address" name="address" type="text" inputmode="url" autocomplete="url" placeholder="172.20.10.3" required>
+      <p class="muted">Turn on the ESP32 and keep it on the same Wi-Fi as this computer. Enter the IP shown in Arduino Serial Monitor; “http://” is optional.</p>
+      <button class="button button-primary button-wide" type="submit" data-esp32-pair-submit>Connect &amp; add device</button>
+      <button class="button button-outline button-wide" type="button" data-demo-action="pair">Add demo sensor instead</button>
+      <p class="form-message" data-esp32-pair-message role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+</body>
+</html>

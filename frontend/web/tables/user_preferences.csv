@@ -1,0 +1,7 @@
+table_name,column_name,data_type,required,key,description
+user_preferences,user_id,TEXT,yes,"PK, FK",One preference record per user; references users.user_id
+user_preferences,environmental_alerts,BOOLEAN,yes,,Whether environmental alerts are enabled
+user_preferences,daily_summary,BOOLEAN,yes,,Whether the daily home summary is enabled
+user_preferences,product_tips,BOOLEAN,yes,,Whether product tips are enabled
+user_preferences,temperature_unit,TEXT,yes,,Celsius or Fahrenheit
+user_preferences,time_zone,TEXT,yes,,Time zone used for schedules and reading history

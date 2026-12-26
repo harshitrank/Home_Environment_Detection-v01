@@ -1,0 +1,7 @@
+table_name,column_name,data_type,required,key,description
+devices,serial_number,TEXT,yes,PK,Device serial number shown in the UI
+devices,room_id,TEXT,yes,FK,References rooms.room_id
+devices,device_name,TEXT,yes,,Name shown on the device card
+devices,model,TEXT,no,,Sensor model
+devices,status,TEXT,yes,,Connectivity status such as online or offline
+devices,battery_percent,INTEGER,no,,Battery level from 0 to 100

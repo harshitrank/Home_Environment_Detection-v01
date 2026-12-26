@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7faf8">
+  <title>Sign in | Habitat</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-intro" aria-label="Habitat introduction">
+      <a class="brand brand-light" href="index.html"><img class="brand-mark" src="assets/LOGO_ICON.png" alt="" aria-hidden="true"> Habitat</a>
+      <div class="auth-copy">
+        <p class="eyebrow">A clearer view of home</p>
+        <h1>Feel good about the air you breathe.</h1>
+        <p class="lead">One calm place to understand your indoor environment and keep an eye on what matters.</p>
+      </div>
+      <div class="intro-note">
+        <span class="note-icon" aria-hidden="true">✦</span>
+        <div><strong>Your home, at a glance</strong><span>Environmental awareness, made simple.</span></div>
+      </div>
+      <span class="intro-orbit orbit-one" aria-hidden="true"></span>
+      <span class="intro-orbit orbit-two" aria-hidden="true"></span>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="signin-title">
+      <div class="auth-card">
+        <p class="eyebrow">Welcome home</p>
+        <h2 id="signin-title">Sign in to your space</h2>
+        <p class="muted">Your environment dashboard is just a moment away.</p>
+        <form class="auth-form" data-auth-form data-mode="login">
+          <div class="registration-fields" hidden>
+            <label for="full-name">Full name</label>
+            <input id="full-name" name="name" type="text" autocomplete="name" placeholder="Your name">
+          </div>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <label class="terms-check registration-fields" hidden>
+            <input type="checkbox" name="terms">
+            <span>I agree to the <a href="terms.html">Terms and Conditions</a>.</span>
+          </label>
+          <button class="button button-primary button-wide" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          <p class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <button class="button button-outline button-wide" type="button" data-demo-login>Continue as demo user</button>
+        <p class="auth-switch"><span data-auth-switch-copy>New to Habitat?</span> <button type="button" data-auth-switch>Create an account</button></p>
+        <!-- <p class="auth-switch">Administrator? <a href="admin/index.html">Open admin preview</a></p> -->
+        <p class="privacy-note"><span aria-hidden="true">✓</span> Your readings are private to your account.</p>
+        <p class="demo-note">Static template preview. Authentication is not connected.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

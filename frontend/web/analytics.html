@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics | Habitat</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="analytics">
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar">
+      <a class="brand" href="dashboard.html"><img class="brand-mark" src="assets/LOGO_ICON.png" alt="" aria-hidden="true"> Habitat</a><p class="nav-caption">Workspace</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" data-nav="dashboard" href="dashboard.html"><span class="nav-icon">⌂</span> Overview</a><a class="nav-link" data-nav="pairing" href="device-pairing.html"><span class="nav-icon">⌁</span> Devices</a><a class="nav-link" data-nav="analytics" href="analytics.html"><span class="nav-icon">⌁</span> Analytics</a><a class="nav-link" data-nav="schedules" href="schedules.html"><span class="nav-icon">◷</span> Schedules</a>        <a class="nav-link" data-nav="suggestions" href="suggestions.html"><span class="nav-icon">✳</span> Suggestions</a>
+        <a class="nav-link" data-nav="wellness" href="wellness.html"><span class="nav-icon">♡</span> Wellness</a>
+      </nav><div class="sidebar-bottom"><a class="nav-link" data-nav="settings" href="settings.html"><span class="nav-icon">⚙</span> Settings</a><div class="profile-chip"><span class="avatar">H</span><span class="profile-details"><strong>Homeowner</strong><small>Home account</small></span><div class="profile-actions"><button class="profile-more" type="button" data-profile-menu-toggle aria-expanded="false" aria-label="Profile options">···</button><div class="profile-menu" data-profile-menu hidden><button type="button" data-profile-edit>Edit profile</button><button type="button" data-logout>Log out</button></div></div></div></div>
+    </aside><div class="sidebar-backdrop" data-sidebar-close></div>
+    <main class="main-content"><header class="topbar"><button class="icon-button mobile-menu" type="button" aria-label="Open navigation" data-sidebar-toggle>☰</button><div class="breadcrumb">Home <span>/</span> Analytics</div><div class="topbar-actions"><span class="live-indicator" data-analytics-connection><i></i><span data-analytics-connection-text>Connecting to ESP32</span></span><button class="icon-button notification-button" type="button" aria-label="Notifications">♧<b></b></button></div></header>
+      <div class="page-wrap"><div class="page-heading"><div><p class="eyebrow">Live sensor data</p><h1>Environmental readings</h1><p class="muted" data-analytics-origin>Current values received from your connected ESP32.</p></div><div class="heading-actions"><button class="button button-outline" type="button" data-download-report disabled>↓ <span>Export snapshot</span></button></div></div>
+        <section class="metric-grid analytics-metrics" aria-label="Live ESP32 sensor readings">
+          <article class="metric-card compact-metric"><p class="metric-label">MQ-135 air sensor</p><p class="metric-value"><span data-live-value="air">—</span> <span>raw ADC</span></p><p class="metric-foot"><span class="status-pill" data-live-status="air">Waiting</span><span>Not AQI</span></p></article>
+          <article class="metric-card compact-metric"><p class="metric-label">MQ-6 gas sensor</p><p class="metric-value"><span data-live-value="gas">—</span> <span>raw ADC</span></p><p class="metric-foot"><span class="status-pill" data-live-status="gas">Waiting</span><span>Not ppm</span></p></article>
+          <article class="metric-card compact-metric"><p class="metric-label">DHT11 temperature</p><p class="metric-value"><span data-live-value="temp">—</span> <span>°C</span></p><p class="metric-foot"><span class="status-pill" data-live-status="temp">Waiting</span><span>Current</span></p></article>
+          <article class="metric-card compact-metric"><p class="metric-label">DHT11 humidity</p><p class="metric-value"><span data-live-value="hum">—</span> <span>% RH</span></p><p class="metric-foot"><span class="status-pill" data-live-status="hum">Waiting</span><span>Current</span></p></article>
+          <article class="metric-card compact-metric"><p class="metric-label">MAX4466 noise</p><p class="metric-value"><span data-live-value="noise">—</span> <span>peak-to-peak</span></p><p class="metric-foot"><span class="status-pill" data-live-status="noise">Waiting</span><span>Relative ADC</span></p></article>
+          <article class="metric-card compact-metric"><p class="metric-label">Flame sensor</p><p class="metric-value"><span data-live-value="flame">—</span></p><p class="metric-foot"><span class="status-pill" data-live-status="flame">Waiting</span><span>Prototype only</span></p></article>
+        </section>
+        <section class="panel analytics-chart-panel">
+          <div class="panel-heading"><div><h2>Stored sensor history</h2><p class="muted">SQLite keeps the last 72 hours. The backend polls your configured ESP32 every 2.5 seconds, even when this page is closed.</p><p class="history-storage-state" data-history-storage-status>Connecting to SQLite…</p></div><label class="history-select-label">Chart<select data-history-metric aria-label="Choose sensor for history chart"><option value="air_adc">Air · raw ADC</option><option value="gas_adc">Gas · raw ADC</option><option value="temperature_c">Temperature · °C</option><option value="humidity_percent">Humidity · % RH</option><option value="noise_adc">Noise · raw ADC</option></select></label></div>
+          <p class="history-empty muted" data-history-empty role="status">Loading stored readings…</p>
+          <div class="history-chart" data-history-chart-wrap hidden><div class="history-chart-scale" data-history-scale aria-hidden="true"></div><div class="large-chart"><svg viewBox="0 0 720 190" preserveAspectRatio="none" role="img" data-history-svg aria-label="Sensor readings over the last 72 hours"><defs><linearGradient id="area-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#35aa68" stop-opacity=".18"/><stop offset="1" stop-color="#35aa68" stop-opacity="0"/></linearGradient></defs><path class="chart-area" data-history-area d=""/><path class="chart-line" data-history-line d=""/></svg></div><div class="chart-x-labels"><span data-history-start>—</span><span data-history-end>—</span></div></div>
+          <p class="muted history-note">MQ-135, MQ-6 and MAX4466 values are raw ADC readings, not AQI, ppm or dBA. Flame and DHT11 fault states are shown in the stored sample table.</p>
+        </section>
+        <section class="panel readings-panel"><div class="panel-heading"><div><h2>Latest sensor snapshot</h2><p class="muted">All values below come from the connected ESP32.</p></div><span class="muted">Updated <time data-analytics-updated>—</time></span></div><div class="table-wrap"><table><thead><tr><th>Device</th><th>Air · ADC</th><th>Gas · ADC</th><th>Temperature</th><th>Humidity</th><th>Noise · ADC</th><th>Flame</th></tr></thead><tbody><tr><td data-analytics-device>ESP32</td><td data-live-table="air">—</td><td data-live-table="gas">—</td><td data-live-table="temp">—</td><td data-live-table="hum">—</td><td data-live-table="noise">—</td><td data-live-table="flame">—</td></tr></tbody></table></div></section>
+        <section class="panel readings-panel"><div class="panel-heading"><div><h2>Recent stored samples</h2><p class="muted">Most recent records saved to SQLite.</p></div><span class="muted" data-history-count>0 samples · 72-hour window</span></div><div class="table-wrap"><table class="history-table"><thead><tr><th>Recorded</th><th>Air · ADC</th><th>Gas · ADC</th><th>Temperature</th><th>Humidity</th><th>Noise · ADC</th><th>Flame</th><th>DHT11</th></tr></thead><tbody data-history-rows><tr><td colspan="8">Waiting for stored readings…</td></tr></tbody></table></div></section>
+        <footer class="page-footer">Habitat · Home environment monitor <span data-analytics-footer>Waiting for ESP32 readings</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

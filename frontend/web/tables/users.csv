@@ -1,0 +1,36 @@
+table_name,column_name,data_type,required,key,description
+users,user_id,TEXT,yes,PK,Unique account identifier
+users,full_name,TEXT,yes,,Name shown in the profile and user directory
+users,email,TEXT,yes,UNIQUE,Sign-in email address
+users,password_hash,TEXT,yes,,Password hash only; never store a plain-text password
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

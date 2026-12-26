@@ -1,0 +1,6 @@
+table_name,column_name,data_type,required,key,description
+sensor_sources,device_serial_number,TEXT,yes,"PK, FK",References devices.serial_number
+sensor_sources,endpoint_url,TEXT,yes,,Base HTTP URL for the ESP32 /data endpoint
+sensor_sources,enabled,BOOLEAN,yes,,Whether backend polling is enabled
+sensor_sources,last_polled_at,DATETIME,no,,Time of the last successful sensor poll
+sensor_sources,last_error,TEXT,no,,Most recent connection or payload error

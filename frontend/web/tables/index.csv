@@ -1,0 +1,13 @@
+table_name,file_name,purpose
+users,users.csv,Homeowner accounts
+homes,homes.csv,Home names and locations
+rooms,rooms.csv,Monitored rooms in each home
+user_preferences,user_preferences.csv,Notification and display preferences
+devices,devices.csv,Registered sensor details and connectivity
+sensor_sources,sensor_sources.csv,Local ESP32 polling configuration and connection state
+sensor_readings,sensor_readings.csv,Timestamped environmental measurements
+schedules,schedules.csv,Home routines and their enabled state
+activity_events,activity_events.csv,Home environmental events and alerts
+suggestions,suggestions.csv,Ideas shown on the suggestions page
+saved_suggestions,saved_suggestions.csv,Ideas saved by a user
+wellness_checkins,wellness_checkins.csv,Optional mood check-ins only; no chat history

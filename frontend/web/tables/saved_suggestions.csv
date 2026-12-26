@@ -1,0 +1,3 @@
+table_name,column_name,data_type,required,key,description
+saved_suggestions,user_id,TEXT,yes,"PK, FK",References users.user_id
+saved_suggestions,suggestion_id,TEXT,yes,"PK, FK",References suggestions.suggestion_id

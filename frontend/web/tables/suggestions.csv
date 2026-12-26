@@ -1,0 +1,7 @@
+table_name,column_name,data_type,required,key,description
+suggestions,suggestion_id,TEXT,yes,PK,Unique suggestion identifier
+suggestions,title,TEXT,yes,,Suggestion title
+suggestions,category,TEXT,no,,Suggestion category shown in the UI
+suggestions,recommended_room,TEXT,no,,Room label associated with the suggestion
+suggestions,tag,TEXT,no,,Short label such as easy care or pet friendly
+suggestions,description,TEXT,yes,,Suggestion details shown to the user

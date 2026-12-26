@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Devices | Habitat</title><link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script></head>
+<body data-page="devices">
+<div class="admin-shell">
+  <aside class="admin-sidebar"><a class="admin-brand" href="index.html"><img src="../assets/LOGO_ICON.png" alt="">Habitat <small>Admin</small></a><p class="admin-caption">Management</p><nav class="admin-nav"><a class="admin-link" data-page="overview" href="index.html"><span>⌂</span>Overview</a><a class="admin-link" data-page="users" href="users.html"><span>◉</span>Users</a><a class="admin-link" data-page="devices" href="devices.html"><span>⌁</span>Devices</a><a class="admin-link" data-page="reports" href="reports.html"><span>▤</span>Reports</a><a class="admin-link" data-page="settings" href="settings.html"><span>⚙</span>Settings</a></nav><div class="admin-sidebar-bottom"><a class="admin-link" href="../dashboard.html"><span>↩</span>User dashboard</a><button class="admin-profile" type="button" data-admin-logout><span class="admin-avatar">A</span><span><strong>Administrator</strong><small>Log out</small></span></button></div></aside>
+  <main class="admin-main"><header class="admin-topbar"><button class="icon-button mobile-menu" type="button" data-admin-menu aria-label="Open admin navigation">☰</button><div class="breadcrumb">Admin <span>/</span> Devices</div></header>
+    <div class="admin-wrap"><div class="page-heading"><div><p class="eyebrow">Connected fleet</p><h1>Devices</h1><p class="muted">Monitor sensor health, firmware, and connectivity.</p></div><div class="toolbar"><input type="search" placeholder="Search devices" data-admin-search><button class="button button-outline" type="button" data-admin-report="Device Fleet">Export</button></div></div>
+      <section class="device-grid" data-live-devices>
+        <article class="panel device-card" data-search-row><span class="status-pill">Online</span><h3>HBT-2048</h3><p class="muted">Living room · Aarav Sharma</p><div class="device-meta"><span>Battery 86%</span><span>Firmware 2.4.1</span></div><button class="button button-outline" type="button" data-admin-device-action="details">View details</button></article>
+        <article class="panel device-card" data-search-row><span class="status-pill">Online</span><h3>HBT-3162</h3><p class="muted">Bedroom · Maya Patel</p><div class="device-meta"><span>Battery 72%</span><span>Firmware 2.4.1</span></div><button class="button button-outline" type="button" data-admin-device-action="details">View details</button></article>
+        <article class="panel device-card" data-search-row><span class="status-pill alert">Offline</span><h3>HBT-3912</h3><p class="muted">Kitchen · Nisha Verma</p><div class="device-meta"><span>Battery 18%</span><span>Firmware 2.3.8</span></div><button class="button button-danger" type="button" data-admin-device-action="review">Needs review</button></article>
+      </section><footer class="admin-footer"><span>Habitat Admin</span><span>612 connected devices</span></footer>
+    </div>
+  </main>
+</div>
+</body></html>
