@@ -23,12 +23,19 @@ sys.path.insert(0, str(PROJECT_ROOT / "backend" / "src"))
 from sensor_store import Handler  # noqa: E402
 
 
+class _OpenBytesIO(BytesIO):
+    """Keep the captured response readable after handler cleanup."""
+
+    def close(self):
+        self.flush()
+
+
 class _VercelSocket:
     """Minimal socket facade consumed by BaseHTTPRequestHandler."""
 
     def __init__(self, request_bytes: bytes):
-        self._request = BytesIO(request_bytes)
-        self.response = BytesIO()
+        self._request = _OpenBytesIO(request_bytes)
+        self.response = _OpenBytesIO()
 
     def makefile(self, mode, *args, **kwargs):
         return self._request if "r" in mode else self.response
